@@ -14,7 +14,7 @@
   }
 
   ::selection {
-    @apply bg-green text-navy;
+    @apply bg-ink text-white;
   }
 
   h1,
@@ -26,7 +26,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-green ring-offset-2;
+    @apply outline-none ring-2 ring-ink ring-offset-2;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -48,16 +48,9 @@
     @apply py-20 md:py-24 lg:py-28;
   }
 
-  /* Eyebrow with the short green rule used on every section */
-  .kicker {
-    @apply flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-green-ink;
-  }
-  .kicker::before {
-    content: "";
-    @apply h-[2px] w-8 bg-green;
-  }
-  .kicker-light {
-    @apply kicker text-green;
+  /* A quiet label naming a block, e.g. "Overview" beside a paragraph */
+  .label {
+    @apply text-[15px] font-semibold text-ink-3;
   }
 
   /* Type scale */
@@ -80,12 +73,15 @@
     @apply text-[14px] leading-[1.55] text-ink-3;
   }
 
-  /* Buttons: square, solid green primary */
+  /* Buttons: square. Black on light sections, white on dark ones. */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3.5 text-[15px] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-green text-navy hover:bg-[#00D488];
+    @apply btn bg-ink text-white hover:bg-ink-2;
+  }
+  .btn-white {
+    @apply btn bg-white text-ink hover:bg-white/85;
   }
   .btn-navy {
     @apply btn bg-navy text-white hover:bg-navy-3;
@@ -100,10 +96,10 @@
     @apply px-4 py-2 text-[14px];
   }
   .link {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-green-ink hover:text-navy;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-ink underline-offset-4 hover:underline;
   }
   .link-light {
-    @apply link text-green hover:text-white;
+    @apply link text-white;
   }
 
   /* Forms */

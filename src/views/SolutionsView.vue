@@ -11,7 +11,6 @@ import { solutions } from "../data/solutions";
 <template>
   <SiteLayout>
     <PageHero
-      kicker="Solutions"
       title="Metering for every place power is used"
       lead="From a single apartment to a distribution network, the same connected hardware and software adapt to how each customer buys and manages electricity."
       image="/images/concepts/connected-estate"
@@ -21,11 +20,11 @@ import { solutions } from "../data/solutions";
       <div class="container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <RouterLink v-for="s in solutions" :key="s.slug" v-reveal :to="`/solutions/${s.slug}`" class="group flex flex-col bg-white">
           <div class="relative aspect-[16/9] overflow-hidden bg-navy">
-            <img :src="`${s.image}-960.webp`" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span class="absolute left-0 top-0 grid h-12 w-12 place-items-center bg-white text-green-ink"><Icon :name="s.icon" :size="22" /></span>
+            <img :src="`${s.image}-960.webp`" alt="" loading="lazy" class="h-full w-full object-cover grayscale transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span class="absolute left-0 top-0 grid h-12 w-12 place-items-center bg-white text-ink"><Icon :name="s.icon" :size="22" /></span>
           </div>
           <div class="flex flex-1 flex-col p-7">
-            <h2 class="title-3 group-hover:text-green-ink">{{ s.name }}</h2>
+            <h2 class="title-3 group-hover:underline group-hover:underline-offset-4">{{ s.name }}</h2>
             <p class="small mt-2 flex-1">{{ s.short }}</p>
             <span class="link mt-6">Explore <ArrowRight :size="16" /></span>
           </div>

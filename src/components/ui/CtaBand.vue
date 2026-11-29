@@ -14,7 +14,7 @@ withDefaults(defineProps<{ title?: string; text?: string }>(), {
         <p class="mt-4 text-[18px] text-white/70">{{ text }}</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <RouterLink to="/partnerships" class="btn-primary">Partner With Us</RouterLink>
+        <RouterLink to="/partnerships" class="btn-white">Partner With Us</RouterLink>
         <RouterLink to="/contact" class="btn-outline-light">Contact Us</RouterLink>
       </div>
     </div>

@@ -10,7 +10,7 @@ import { COMPANY, ZENERLINK_URL } from "../../data/company";
       <div class="grid gap-12 lg:grid-cols-[1.3fr_repeat(3,1fr)_1fr]">
         <div class="max-w-xs">
           <RouterLink to="/" class="flex items-center gap-2.5" aria-label="Zieon Metering home">
-            <img src="/brand/mark.svg" alt="" class="h-9 w-9" width="36" height="36" />
+            <img src="/brand/mark-white.svg" alt="" class="h-9 w-9" width="36" height="36" />
             <span class="text-[17px] font-semibold tracking-[0.08em] text-white">ZIEON <span class="font-normal text-white/60">METERING</span></span>
           </RouterLink>
           <p class="mt-5 leading-relaxed">{{ COMPANY.description }}</p>

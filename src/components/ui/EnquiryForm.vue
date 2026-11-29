@@ -118,7 +118,7 @@ async function copy() {
 <template>
   <div>
     <div v-if="state === 'sent'" class="flex flex-col items-start py-10" role="status">
-      <CircleCheck :size="40" :stroke-width="1.5" class="text-green" />
+      <CircleCheck :size="40" :stroke-width="1.5" class="text-ink" />
       <p class="title-3 mt-5">Thank you, {{ f.name.split(" ")[0] }}.</p>
       <p class="small mt-2 max-w-md">Your message reached our team. We'll reply to {{ f.email }}.</p>
     </div>

@@ -44,7 +44,7 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
       <div class="container">
         <ul class="flex gap-8 overflow-x-auto text-[14px] font-semibold text-ink-3">
           <li v-for="[id, l] in [['overview', 'Overview'], ['features', 'Intended features'], ['applications', 'Applications'], ['status', 'Development status']]" :key="id">
-            <a :href="`#${id}`" class="block border-b-[3px] border-transparent py-4 hover:border-green hover:text-ink">{{ l }}</a>
+            <a :href="`#${id}`" class="block border-b-[3px] border-transparent py-4 hover:border-ink hover:text-ink">{{ l }}</a>
           </li>
         </ul>
       </div>
@@ -52,14 +52,14 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
 
     <section id="overview" class="section scroll-mt-28">
       <div class="container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
-        <p class="kicker">Overview</p>
+        <p class="label">Overview</p>
         <p class="text-[22px] leading-[1.55] text-ink">{{ product.overview }}</p>
       </div>
     </section>
 
     <section id="features" class="scroll-mt-28 border-y border-ink-line bg-mist">
       <div class="container grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
-        <p class="kicker">Intended features</p>
+        <p class="label">Intended features</p>
         <ul class="grid gap-px bg-ink-line sm:grid-cols-2">
           <li
             v-for="(f, i) in product.features"
@@ -67,7 +67,7 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
             class="flex gap-3 bg-white p-6 text-[16px] text-ink"
             :class="product.features.length % 2 && i === product.features.length - 1 ? 'sm:col-span-2' : ''"
           >
-            <Check :size="20" class="mt-0.5 shrink-0 text-green-ink" />{{ f }}
+            <Check :size="20" class="mt-0.5 shrink-0 text-ink" />{{ f }}
           </li>
         </ul>
       </div>
@@ -75,7 +75,7 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
 
     <section id="applications" class="section scroll-mt-28">
       <div class="container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
-        <p class="kicker">Applications</p>
+        <p class="label">Applications</p>
         <div>
           <ul class="divide-y divide-ink-line border-y border-ink-line">
             <li v-for="a in product.applications" :key="a" class="py-4 text-[18px] font-medium text-ink">{{ a }}</li>
@@ -84,7 +84,7 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
             <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Related solutions</p>
             <div class="mt-4 flex flex-wrap gap-3">
               <RouterLink v-for="s in usedIn" :key="s.slug" :to="`/solutions/${s.slug}`" class="inline-flex items-center gap-2 border border-ink-line px-4 py-2.5 text-[14px] font-semibold hover:border-navy">
-                <Icon :name="s.icon" :size="16" class="text-green-ink" />{{ s.name }}
+                <Icon :name="s.icon" :size="16" class="text-ink" />{{ s.name }}
               </RouterLink>
             </div>
           </div>
@@ -94,7 +94,7 @@ const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.
 
     <section id="status" class="scroll-mt-28 bg-navy text-white">
       <div class="container grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
-        <p class="kicker-light">Development status</p>
+        <p class="label !text-white/60">Development status</p>
         <div>
           <p class="title-2 !text-white">{{ product.status }}</p>
           <p class="mt-4 text-[18px] text-white/70">

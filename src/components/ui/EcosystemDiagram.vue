@@ -47,12 +47,12 @@ const lit = (l: [string, string]) => l.includes(active.value);
     <div class="relative hidden md:block">
       <svg viewBox="0 0 1000 440" class="w-full" role="img" aria-label="Diagram of the Zieon and Zenerlink ecosystem">
         <g fill="none" stroke-linecap="round">
-          <path v-for="l in links" :key="l.join()" :d="path(l)" :stroke="lit(l) ? '#00B876' : '#D2D2D7'" stroke-width="2" class="transition-colors duration-300" />
+          <path v-for="l in links" :key="l.join()" :d="path(l)" :stroke="lit(l) ? '#0A0A0A' : '#D2D2D7'" stroke-width="2" class="transition-colors duration-300" />
           <path
             v-for="l in links"
             :key="'f' + l.join()"
             :d="path(l)"
-            stroke="#00B876"
+            stroke="#0A0A0A"
             stroke-width="2"
             stroke-dasharray="2 22"
             class="animate-flow"
@@ -72,8 +72,8 @@ const lit = (l: [string, string]) => l.includes(active.value);
         @click="active = n.id"
       >
         <span
-          class="grid h-[clamp(52px,6vw,72px)] w-[clamp(52px,6vw,72px)] place-items-center border bg-white transition-all duration-300"
-          :class="active === n.id ? 'border-green text-green-ink shadow-[0_10px_30px_rgba(0,184,118,0.22)]' : 'border-ink-line text-ink-2 group-hover:border-ink-3'"
+          class="grid h-[clamp(52px,6vw,72px)] w-[clamp(52px,6vw,72px)] place-items-center border transition-all duration-300"
+          :class="active === n.id ? 'border-ink bg-ink text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)]' : 'border-ink-line bg-white text-ink-2 group-hover:border-ink-3'"
         >
           <Icon :name="icons[n.id]!" :size="26" />
         </span>
@@ -87,7 +87,7 @@ const lit = (l: [string, string]) => l.includes(active.value);
     <!-- Phones: the same flow, top to bottom -->
     <ol class="relative space-y-7 border-l border-ink-line pl-7 md:hidden">
       <li v-for="n in ecosystem" :key="n.id" class="relative">
-        <span class="absolute -left-[42px] top-0 grid h-7 w-7 place-items-center border border-green bg-white text-green-ink">
+        <span class="absolute -left-[42px] top-0 grid h-7 w-7 place-items-center border border-ink bg-white text-ink">
           <Icon :name="icons[n.id]!" :size="15" />
         </span>
         <p class="text-[17px] font-semibold">{{ n.label }}</p>

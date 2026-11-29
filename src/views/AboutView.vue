@@ -20,16 +20,16 @@ const approach = [
 
 <template>
   <SiteLayout>
-    <PageHero kicker="About us" title="Modernising how Africa measures energy" :lead="COMPANY.description" image="/images/concepts/meter-and-transformer" :crumbs="[{ label: 'About Us' }]" />
+    <PageHero title="Modernising how Africa measures energy" :lead="COMPANY.description" image="/images/concepts/meter-and-transformer" :crumbs="[{ label: 'About Us' }]" />
 
     <section class="section">
       <div class="container grid gap-px bg-ink-line md:grid-cols-2">
         <div class="bg-white py-4 md:pr-12">
-          <p class="kicker">Our mission</p>
+          <p class="label">Our mission</p>
           <p class="title-2 mt-5">To make electricity measurable, fair and easy to manage for every home and business in Africa.</p>
         </div>
         <div class="bg-white py-4 md:pl-12">
-          <p class="kicker">Our vision</p>
+          <p class="label">Our vision</p>
           <p class="title-2 mt-5">An African grid where every meter, transformer and customer is connected and informed.</p>
         </div>
       </div>
@@ -37,11 +37,10 @@ const approach = [
 
     <section class="section bg-mist">
       <div class="container">
-        <p class="kicker">Core values</p>
         <h2 class="title-1 mt-4">What guides our work</h2>
         <div class="mt-12 grid gap-px bg-ink-line sm:grid-cols-2 lg:grid-cols-4">
           <div v-for="v in values" :key="v.title" class="bg-white p-8">
-            <Icon :name="v.icon" :size="30" class="text-green-ink" />
+            <Icon :name="v.icon" :size="30" class="text-ink" />
             <h3 class="title-3 mt-6">{{ v.title }}</h3>
             <p class="small mt-2">{{ v.text }}</p>
           </div>
@@ -51,11 +50,10 @@ const approach = [
 
     <section class="section">
       <div class="container">
-        <p class="kicker">Our approach</p>
         <h2 class="title-1 mt-4">Our approach to energy innovation</h2>
         <ol class="mt-12 border-t border-ink-line">
           <li v-for="(a, i) in approach" :key="a[0]" class="grid gap-4 border-b border-ink-line py-9 md:grid-cols-[100px_1fr_1.3fr] md:gap-10">
-            <span class="text-[28px] font-semibold text-green-ink">0{{ i + 1 }}</span>
+            <span class="text-[28px] font-semibold text-ink">0{{ i + 1 }}</span>
             <h3 class="title-3">{{ a[0] }}</h3>
             <p class="text-ink-3">{{ a[1] }}</p>
           </li>
@@ -66,7 +64,6 @@ const approach = [
     <section class="bg-navy text-white">
       <div class="container grid gap-10 py-20 md:grid-cols-[1fr_1.4fr] md:gap-24">
         <div>
-          <p class="kicker-light">Zieon Energies</p>
           <h2 class="title-1 mt-4 !text-white">Part of the Zieon Energies group</h2>
         </div>
         <div>

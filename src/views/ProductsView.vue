@@ -9,7 +9,6 @@ import { products } from "../data/products";
 <template>
   <SiteLayout>
     <PageHero
-      kicker="Products"
       title="Smart transformers and smart meters"
       lead="Hardware that measures, reports and connects to Zenerlink. Every product is in development; specifications will be published with official datasheets."
       image="/images/concepts/meter-and-transformer"
