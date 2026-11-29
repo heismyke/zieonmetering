@@ -11,8 +11,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"IBM Plex Sans"', "system-ui", "-apple-system", '"Segoe UI"', "Roboto", "sans-serif"],
-        display: ['"IBM Plex Sans"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        sans: ['"Inter"', "system-ui", "-apple-system", '"Segoe UI"', "Roboto", "sans-serif"],
+        display: ['"Inter Tight"', '"Inter"', "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         navy: { DEFAULT: "#0A0A0A", 2: "#141414", 3: "#262626" }, // the dark surface (black)

@@ -20,7 +20,7 @@ export interface NavItem {
 }
 
 export const primaryNav: NavItem[] = [
-  { label: "About Us", to: "/about" },
+  { label: "Company", to: "/about" },
   {
     label: "Products",
     to: "/products",
@@ -62,7 +62,7 @@ export const primaryNav: NavItem[] = [
   { label: "Technology", to: "/technology" },
   { label: "Zenerlink", to: "/zenerlink" },
   { label: "Partnerships", to: "/partnerships" },
-  { label: "Contact Us", to: "/contact" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export const footerNav = {
@@ -70,7 +70,7 @@ export const footerNav = {
   Solutions: solutions.map((s) => ({ label: s.name, to: `/solutions/${s.slug}` })),
   Company: [
     { label: "Home", to: "/" },
-    { label: "About Us", to: "/about" },
+    { label: "About us", to: "/about" },
     { label: "Technology", to: "/technology" },
     { label: "Zenerlink", to: "/zenerlink" },
     { label: "Partnerships", to: "/partnerships" },

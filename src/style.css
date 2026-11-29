@@ -21,7 +21,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-semibold text-ink;
+    @apply font-display font-medium text-ink;
     text-wrap: balance;
   }
 
@@ -55,13 +55,13 @@
 
   /* Type scale */
   .display {
-    @apply text-[40px] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[52px] lg:text-[64px];
+    @apply font-display text-[40px] font-normal leading-[1.05] tracking-[-0.025em] sm:text-[52px] lg:text-[64px];
   }
   .title-1 {
-    @apply text-[32px] font-semibold leading-[1.15] tracking-[-0.015em] sm:text-[40px] lg:text-[44px];
+    @apply font-display text-[32px] font-normal leading-[1.12] tracking-[-0.02em] sm:text-[40px] lg:text-[44px];
   }
   .title-2 {
-    @apply text-[26px] font-semibold leading-[1.2] tracking-[-0.01em] sm:text-[30px];
+    @apply font-display text-[26px] font-medium leading-[1.2] tracking-[-0.01em] sm:text-[30px];
   }
   .title-3 {
     @apply text-[20px] font-semibold leading-[1.3];

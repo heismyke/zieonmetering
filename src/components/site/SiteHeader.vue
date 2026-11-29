@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-vue-next";
-import BrandLogo from "./BrandLogo.vue";
+import { ArrowUpRight, Menu, X } from "lucide-vue-next";
 import { primaryNav, type NavItem } from "../../data/navigation";
 import { ZENERLINK_URL } from "../../data/company";
+
+// overlay: sit transparent over a full-bleed image until the page scrolls
+const props = defineProps<{ overlay?: boolean }>();
 
 const route = useRoute();
 const openMenu = ref<string | null>(null);
 const mobileOpen = ref(false);
-const mobileGroup = ref<string | null>(null);
 const scrolled = ref(false);
 let closeTimer: number | undefined;
 
+const clear = computed(() => props.overlay && !scrolled.value && !openMenu.value && !mobileOpen.value);
 const isActive = (item: NavItem) => route.path === item.to || route.path.startsWith(`${item.to}/`);
 
 function hoverOpen(label: string) {
@@ -29,7 +31,7 @@ const onKey = (e: KeyboardEvent) => {
     mobileOpen.value = false;
   }
 };
-const onScroll = () => (scrolled.value = window.scrollY > 8);
+const onScroll = () => (scrolled.value = window.scrollY > 24);
 
 watch(
   () => route.fullPath,
@@ -53,89 +55,65 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="fixed inset-x-0 top-0 z-50" @mouseleave="hoverClose">
-    <!-- Utility bar -->
-    <div class="hidden bg-navy text-[13px] text-white/70 lg:block">
-      <div class="container flex h-9 items-center justify-between">
-        <p>Zieon Metering — A Zieon Energies Company</p>
-        <ul class="flex items-center gap-6">
-          <li><a :href="ZENERLINK_URL" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-white">Buy electricity on Zenerlink <ArrowUpRight :size="13" /></a></li>
-          <li><RouterLink to="/partnerships" class="hover:text-white">Partnerships</RouterLink></li>
-          <li><RouterLink to="/contact" class="hover:text-white">Contact Us</RouterLink></li>
-        </ul>
-      </div>
-    </div>
+    <div class="relative z-10 transition-colors duration-300" :class="clear ? 'bg-transparent text-white' : 'border-b border-black/[0.07] bg-white/95 text-ink backdrop-blur'">
+      <nav class="flex h-[68px] items-center justify-between px-5 sm:px-8 lg:h-[84px] lg:px-12" aria-label="Main">
+        <RouterLink to="/" class="flex items-center gap-3" aria-label="Zieon Metering home">
+          <img :src="clear ? '/brand/mark-white.svg' : '/brand/mark.svg'" alt="" class="h-7 w-7" width="28" height="28" />
+          <span class="text-[13px] font-medium tracking-[0.18em]">ZIEON METERING</span>
+        </RouterLink>
 
-    <!-- Main bar -->
-    <div class="relative z-10 border-b bg-white transition-shadow" :class="scrolled || openMenu ? 'border-ink-line shadow-[0_2px_12px_rgba(10,10,10,0.06)]' : 'border-ink-line'">
-      <nav class="container flex h-16 items-center justify-between gap-8 lg:h-[72px]" aria-label="Main">
-        <BrandLogo />
-        <ul class="hidden h-full items-stretch gap-1 xl:gap-2 lg:flex">
-          <li v-for="item in primaryNav" :key="item.label" class="flex" @mouseenter="item.menu ? hoverOpen(item.label) : hoverClose()">
+        <ul class="hidden items-center gap-9 lg:flex xl:gap-12">
+          <li v-for="item in primaryNav" :key="item.label" @mouseenter="item.menu ? hoverOpen(item.label) : hoverClose()">
             <RouterLink
               v-if="!item.menu"
               :to="item.to"
-              class="relative flex items-center px-2.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink xl:px-3"
-              :class="isActive(item) ? 'text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:bg-ink' : ''"
-            >{{ item.label }}</RouterLink>
+              class="text-[13px] tracking-[0.08em] transition-opacity hover:opacity-100"
+              :class="isActive(item) ? 'opacity-100 underline underline-offset-[6px]' : 'opacity-80'"
+            >{{ item.label.toUpperCase() }}</RouterLink>
             <button
               v-else
               type="button"
-              class="relative flex items-center gap-1 px-2.5 text-[15px] font-medium transition-colors hover:text-ink xl:px-3"
-              :class="[
-                isActive(item) || openMenu === item.label ? 'text-ink' : 'text-ink-2',
-                openMenu === item.label || isActive(item) ? 'after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:bg-ink' : '',
-              ]"
+              class="text-[13px] tracking-[0.08em] transition-opacity hover:opacity-100"
+              :class="isActive(item) || openMenu === item.label ? 'opacity-100 underline underline-offset-[6px]' : 'opacity-80'"
               :aria-expanded="openMenu === item.label"
-              :aria-controls="`mega-${item.label}`"
+              :aria-controls="`menu-${item.label}`"
               @click="openMenu = openMenu === item.label ? null : item.label"
               @focus="hoverOpen(item.label)"
-            >
-              {{ item.label }}
-              <ChevronDown :size="15" class="transition-transform" :class="openMenu === item.label ? 'rotate-180' : ''" />
-            </button>
+            >{{ item.label.toUpperCase() }}</button>
           </li>
         </ul>
-        <div class="flex items-center gap-2">
-          <RouterLink to="/partnerships" class="btn-primary btn-sm hidden sm:inline-flex">Partner With Us</RouterLink>
-          <button
-            type="button"
-            class="-mr-2 grid h-11 w-11 place-items-center text-ink lg:hidden"
-            :aria-expanded="mobileOpen"
-            aria-controls="mobile-menu"
-            :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
-            @click="mobileOpen = !mobileOpen"
-          >
-            <X v-if="mobileOpen" :size="24" />
-            <Menu v-else :size="24" />
-          </button>
-        </div>
+
+        <button
+          type="button"
+          class="-mr-2 grid h-11 w-11 place-items-center lg:hidden"
+          :aria-expanded="mobileOpen"
+          aria-controls="mobile-menu"
+          :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
+          @click="mobileOpen = !mobileOpen"
+        >
+          <X v-if="mobileOpen" :size="24" :stroke-width="1.5" />
+          <Menu v-else :size="24" :stroke-width="1.5" />
+        </button>
       </nav>
     </div>
 
-    <!-- Mega-menu -->
-    <Transition enter-active-class="transition duration-200 ease-out" enter-from-class="opacity-0 -translate-y-1" leave-active-class="transition duration-100" leave-to-class="opacity-0">
-      <div v-if="openMenu" class="absolute inset-x-0 hidden border-b border-ink-line bg-white shadow-[0_24px_48px_rgba(10,10,10,0.12)] lg:block" @mouseenter="hoverOpen(openMenu)">
+    <!-- Dropdown -->
+    <Transition enter-active-class="transition duration-200" enter-from-class="opacity-0" leave-active-class="transition duration-100" leave-to-class="opacity-0">
+      <div v-if="openMenu" class="absolute inset-x-0 hidden border-b border-black/[0.07] bg-white lg:block" @mouseenter="hoverOpen(openMenu)">
         <template v-for="item in primaryNav" :key="item.label">
-          <div v-if="item.menu && openMenu === item.label" :id="`mega-${item.label}`" class="container grid grid-cols-[260px_1fr_300px] gap-12 py-10">
-            <div class="border-r border-ink-line pr-10">
-              <p class="title-2">{{ item.menu.intro.title }}</p>
-              <p class="small mt-3">{{ item.menu.intro.text }}</p>
-              <RouterLink :to="item.menu.intro.to" class="link mt-6">{{ item.menu.intro.cta }} <ArrowRight :size="16" /></RouterLink>
-            </div>
-            <ul class="grid grid-cols-2 content-start gap-x-10 gap-y-1">
-              <li v-for="l in item.menu.links" :key="l.to">
-                <RouterLink :to="l.to" class="group block border-b border-transparent py-2.5 hover:border-ink-line">
-                  <span class="flex items-center gap-1.5 text-[15px] font-semibold text-ink group-hover:underline group-hover:underline-offset-4">{{ l.label }}</span>
-                  <span class="mt-0.5 block text-[13px] leading-snug text-ink-3">{{ l.text }}</span>
+          <div v-if="item.menu && openMenu === item.label" :id="`menu-${item.label}`" class="grid grid-cols-[1fr_320px] gap-16 px-12 pb-12 pt-8">
+            <ul class="grid grid-cols-2 content-start gap-x-16">
+              <li v-for="l in item.menu.links" :key="l.to" class="border-b border-black/[0.07]">
+                <RouterLink :to="l.to" class="flex items-baseline justify-between gap-6 py-4">
+                  <span class="font-display text-[20px] tracking-[-0.01em] text-ink">{{ l.label }}</span>
+                  <span class="hidden text-[13px] text-ink-3 xl:block">{{ l.text }}</span>
                 </RouterLink>
               </li>
+              <li class="pt-6"><RouterLink :to="item.menu.intro.to" class="text-[13px] tracking-[0.08em] text-ink underline underline-offset-[6px]">{{ item.menu.intro.cta.toUpperCase() }}</RouterLink></li>
             </ul>
-            <RouterLink :to="item.menu.feature.to" class="group block bg-mist">
-              <img :src="item.menu.feature.image" alt="" class="aspect-[16/10] w-full object-cover" :class="item.label === 'Solutions' ? 'grayscale' : ''" loading="lazy" />
-              <div class="p-5">
-                <p class="text-[15px] font-semibold text-ink group-hover:underline group-hover:underline-offset-4">{{ item.menu.feature.title }}</p>
-                <p class="mt-1 text-[13px] text-ink-3">{{ item.menu.feature.text }}</p>
-              </div>
+            <RouterLink :to="item.menu.feature.to" class="block">
+              <img :src="item.menu.feature.image" alt="" class="aspect-[4/3] w-full object-cover" :class="item.label === 'Solutions' ? 'grayscale' : ''" loading="lazy" />
+              <p class="mt-3 text-[14px] text-ink">{{ item.menu.feature.title }}</p>
             </RouterLink>
           </div>
         </template>
@@ -143,29 +121,14 @@ onBeforeUnmount(() => {
     </Transition>
 
     <!-- Mobile menu -->
-    <div v-if="mobileOpen" id="mobile-menu" class="fixed inset-0 top-16 overflow-y-auto bg-white lg:hidden">
-      <ul class="container py-4">
-        <li class="border-b border-ink-line"><RouterLink to="/" class="block py-4 text-[18px] font-semibold text-ink">Home</RouterLink></li>
-        <li v-for="item in primaryNav" :key="item.label" class="border-b border-ink-line">
-          <RouterLink v-if="!item.menu" :to="item.to" class="block py-4 text-[18px] font-semibold text-ink">{{ item.label }}</RouterLink>
-          <template v-else>
-            <button
-              type="button"
-              class="flex w-full items-center justify-between py-4 text-left text-[18px] font-semibold text-ink"
-              :aria-expanded="mobileGroup === item.label"
-              @click="mobileGroup = mobileGroup === item.label ? null : item.label"
-            >
-              {{ item.label }}<ChevronDown :size="20" class="transition-transform" :class="mobileGroup === item.label ? 'rotate-180' : ''" />
-            </button>
-            <ul v-if="mobileGroup === item.label" class="pb-4">
-              <li><RouterLink :to="item.menu.intro.to" class="block py-2 text-[15px] font-semibold text-ink">{{ item.menu.intro.cta }}</RouterLink></li>
-              <li v-for="l in item.menu.links" :key="l.to"><RouterLink :to="l.to" class="block py-2 text-[15px] text-ink-2">{{ l.label }}</RouterLink></li>
-            </ul>
-          </template>
+    <div v-if="mobileOpen" id="mobile-menu" class="fixed inset-0 top-[68px] overflow-y-auto bg-white px-5 pb-12 pt-6 text-ink sm:px-8 lg:hidden">
+      <ul>
+        <li><RouterLink to="/" class="block border-b border-black/[0.07] py-4 font-display text-[28px]">Home</RouterLink></li>
+        <li v-for="item in primaryNav" :key="item.label">
+          <RouterLink :to="item.to" class="block border-b border-black/[0.07] py-4 font-display text-[28px]">{{ item.label }}</RouterLink>
         </li>
-        <li class="pt-6"><RouterLink to="/partnerships" class="btn-primary w-full">Partner With Us</RouterLink></li>
-        <li class="pt-3"><a :href="ZENERLINK_URL" class="btn-outline w-full" target="_blank" rel="noopener">Buy electricity on Zenerlink</a></li>
       </ul>
+      <a :href="ZENERLINK_URL" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 text-[13px] tracking-[0.08em]">BUY ELECTRICITY ON ZENERLINK <ArrowUpRight :size="15" /></a>
     </div>
   </header>
 </template>
