@@ -9,134 +9,140 @@
   }
 
   body {
-    @apply min-w-[320px] bg-white font-sans text-[15px] leading-relaxed text-ink-900 antialiased;
+    @apply min-w-[320px] bg-white font-sans text-[17px] leading-[1.47] text-ink antialiased;
+    letter-spacing: -0.011em;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    @apply bg-brand-500 text-white;
+    @apply bg-green text-white;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-semibold tracking-tight text-balance;
+    @apply font-display font-semibold text-ink;
+    text-wrap: balance;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    @apply rounded-sm outline-none ring-2 ring-green ring-offset-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  /* Layout */
+  /* Vertical rhythm: Apple-style generous sections */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28 lg:py-32;
   }
 
-  /* Typography */
+  /* Type scale */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.16em] text-brand-700;
+    @apply text-[13px] font-semibold uppercase tracking-[0.12em] text-green-ink;
   }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-6 bg-brand-500;
+  .h-hero {
+    @apply text-[44px] font-semibold leading-[1.04] tracking-tightest sm:text-[64px] lg:text-[80px];
   }
-  .h-display {
-    @apply font-display text-3xl font-semibold leading-[1.08] sm:text-4xl lg:text-[52px];
+  .title-1 {
+    @apply text-[36px] font-semibold leading-[1.08] tracking-tighter sm:text-[48px] lg:text-[56px];
   }
-  .h-section {
-    @apply font-display text-2xl font-semibold leading-tight md:text-[34px];
+  .title-2 {
+    @apply text-[28px] font-semibold leading-[1.12] tracking-tighter sm:text-[36px] lg:text-[40px];
   }
-  .h-card {
-    @apply font-display text-lg font-semibold leading-snug;
+  .title-3 {
+    @apply text-[21px] font-semibold leading-[1.2] tracking-[-0.018em] sm:text-[24px];
   }
   .lead {
-    @apply text-base leading-relaxed text-ink-500 md:text-[17px];
+    @apply text-[19px] leading-[1.42] text-ink-3 sm:text-[21px];
+  }
+  .body-2 {
+    @apply text-[15px] leading-[1.5] text-ink-3;
   }
 
-  /* Buttons */
+  /* Buttons: pill primary, text links with a chevron */
   .btn {
-    @apply inline-flex min-w-[160px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-3 text-[15px] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    @apply btn bg-ink text-white hover:bg-ink-2;
   }
-  .btn-dark {
-    @apply btn bg-ink-900 text-white hover:bg-ink-700;
+  .btn-green {
+    @apply btn bg-green-ink text-white hover:bg-[#006b4b];
   }
-  .btn-outline {
-    @apply btn border border-ink-300 bg-white text-ink-900 hover:border-ink-900;
+  .btn-ghost {
+    @apply btn border border-ink-line text-ink hover:border-ink;
   }
-  .btn-outline-light {
-    @apply btn bg-white/90 text-ink-900 backdrop-blur hover:bg-white;
+  .btn-sm {
+    @apply px-4 py-1.5 text-[13px];
   }
-  .btn-white {
-    @apply btn bg-white text-ink-900 hover:bg-ink-50;
+  .link {
+    @apply inline-flex items-center gap-0.5 whitespace-nowrap text-[17px] font-medium text-green-ink hover:underline underline-offset-4;
   }
 
-  /* "Find out more →" style text link */
-  .link-arrow {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-ink-900 underline-offset-4 transition-colors hover:underline;
-  }
-  .link-arrow svg {
-    @apply h-4 w-4 transition-transform duration-200;
-  }
-  .link-arrow:hover svg,
-  .group:hover .link-arrow svg {
-    @apply translate-x-1;
+  /* The one card style: a quiet grey tile */
+  .tile {
+    @apply rounded-[28px] bg-mist;
   }
 
   /* Forms */
   .field-label {
-    @apply mb-2 block text-sm font-medium text-ink-700;
+    @apply mb-1.5 block text-[13px] font-medium text-ink-2;
   }
   .field {
-    @apply w-full rounded border border-transparent bg-ink-50 px-4 py-3 text-ink-900 placeholder:text-ink-300 transition-colors focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+    @apply block w-full rounded-xl border border-ink-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink-4 transition-colors focus:border-green-ink focus:outline-none focus:ring-2 focus:ring-green/25;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-[#D70015] focus:border-[#D70015] focus:ring-[#D70015]/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-[13px] text-[#D70015];
   }
 
-  /* Status badge */
-  .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider;
+  /* Small print under conceptual renders */
+  .concept-note {
+    @apply text-[12px] text-ink-4;
   }
 }
 
-/* Faint technical grid behind heroes and bands */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(17, 20, 25, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 20, 25, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-.bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Scroll reveal (see src/directives/reveal.ts) */
+/* Scroll reveal (v-reveal): a short, calm rise */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(28px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   [data-reveal] {
     opacity: 1;
     transform: none;
-    transition: none;
   }
+}
+
+/* Route change: a soft cross-fade */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }

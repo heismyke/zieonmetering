@@ -1,141 +1,149 @@
-export type ProductCategory = "Meters" | "Home energy";
-export type ProductAudience = "Homes" | "Landlords & estates" | "Utilities & DisCos" | "Businesses";
-export type ProductStatus = "Available" | "In development" | "Coming soon";
+// The product catalogue. Everything here is in development: no product is on
+// sale yet and no specification is published until official datasheets exist.
+// To use a real photograph, put it in public/images/products/ and point
+// `image.src` at it with `concept: false`.
 
-// How the product is pictured on cards and the detail page.
-export type ProductVisual =
-  | { kind: "device"; device: "meter" | "meter-solar" | "meter-next" | "plug" | "battery" }
-  | { kind: "photo"; src: string };
+export type ProductStatus = "In development" | "Planned";
+
+export type ProductArtKind = "three-phase" | "prepaid" | "solar" | "ciu" | "gateway";
+
+export interface ProductImage {
+  src: string; // full-size WebP in /public
+  small?: string; // ~960px wide WebP for cards
+  alt: string;
+  concept: boolean; // true: an illustrative render, labelled as such
+}
 
 export interface Product {
   slug: string;
   name: string;
-  category: ProductCategory;
-  audiences: ProductAudience[];
+  short: string; // one line, for cards
+  overview: string;
+  features: string[]; // intended features
+  applications: string[];
   status: ProductStatus;
-  tagline: string;
-  description: string;
-  highlights: string[];
-  specs?: { label: string; value: string }[];
-  price?: string;
-  visual: ProductVisual;
-  cta: { label: string; to: string };
+  image?: ProductImage;
+  art: ProductArtKind | null; // drawn illustration when there is no image
+  featured?: boolean;
 }
 
 export const products: Product[] = [
   {
-    slug: "prepaid-meter",
-    name: "Zieon Prepaid Meter",
-    category: "Meters",
-    audiences: ["Homes", "Landlords & estates", "Utilities & DisCos", "Businesses"],
-    status: "Available",
-    tagline: "Payment to power in under 90 seconds — no keypad, no 20-digit codes.",
-    description:
-      "The Zieon Prepaid Meter receives tokens automatically the moment you pay, with real-time visibility of your consumption.",
-    highlights: [
-      "Automatic token delivery — nothing to type",
-      "Real-time consumption tracking",
-      "Professional installation included",
-      "12-month warranty and 24/7 priority support",
+    slug: "smart-transformers",
+    name: "Smart Transformers",
+    short: "Distribution transformers that report their own health.",
+    overview:
+      "A distribution transformer with an integrated monitoring unit that measures load, temperature and supply quality and reports them over a secure link, so operators can see problems before they become outages.",
+    features: [
+      "Integrated monitoring and communication unit",
+      "Load, temperature and voltage monitoring",
+      "Alerts for overload and abnormal conditions",
+      "Data for planning maintenance and network upgrades",
+      "Designed to connect with Zenerlink provider dashboards",
     ],
-    specs: [
-      { label: "Token standard", value: "STS (Standard Transfer Specification)" },
-      { label: "Connectivity", value: "LoRaWAN with intelligent fallback" },
-      { label: "DisCo compatibility", value: "All 12 Nigerian DisCos" },
-      { label: "Buy units", value: "Zenerlink and other vendors" },
-      { label: "Installation", value: "Professional, included" },
-      { label: "Warranty", value: "12 months" },
-    ],
-    price: "From ₦65,000",
-    visual: { kind: "device", device: "meter" },
-    cta: { label: "Order your meter", to: "/contact" },
-  },
-  {
-    slug: "solar-prepaid-meter",
-    name: "Zieon Solar Prepaid Meter",
-    category: "Meters",
-    audiences: ["Homes", "Landlords & estates", "Businesses"],
-    status: "Coming soon",
-    tagline: "Prepaid, pay-as-you-go metering for solar power.",
-    description:
-      "We're bringing the same code-free prepaid experience to solar. Buy solar energy units, have them delivered to your meter automatically, and track what you use — just like grid power.",
-    highlights: [
-      "Prepaid, pay-as-you-go solar energy",
-      "Units delivered automatically — nothing to type",
-      "Track your solar consumption",
-      "Built for homes, estates and businesses running on solar",
-    ],
-    visual: { kind: "device", device: "meter-solar" },
-    cta: { label: "Register interest", to: "/contact" },
-  },
-  {
-    slug: "next-gen-lorawan-meter",
-    name: "Zieon LoRaWAN Meter",
-    category: "Meters",
-    audiences: ["Landlords & estates", "Utilities & DisCos", "Businesses"],
+    applications: ["Electricity distribution networks", "Estates and property developments", "Industrial sites", "Mini-grids"],
     status: "In development",
-    tagline: "Proprietary hardware with built-in long-range radio.",
-    description:
-      "We are vertically integrating the energy stack. Our next-generation meter embeds LoRaWAN, recharge intelligence and demand forecasting directly in the hardware layer — built for dense urban estates.",
-    highlights: [
-      "Long-range, low-power LoRaWAN radio",
-      "On-device recharge intelligence",
-      "Demand forecasting and load behaviour tools",
+    image: {
+      src: "/images/concepts/smart-transformer.webp",
+      small: "/images/concepts/smart-transformer-960.webp",
+      alt: "Concept render of a Zieon smart distribution transformer with a monitoring unit and green status light",
+      concept: true,
+    },
+    art: null,
+    featured: true,
+  },
+  {
+    slug: "single-phase-smart-meter",
+    name: "Single-Phase Smart Meters",
+    short: "Connected metering for homes and small businesses.",
+    overview:
+      "A compact single-phase smart meter for homes, apartments and small shops. It measures consumption accurately and connects to Zenerlink so customers can follow their usage and top up from their phone.",
+    features: [
+      "Accurate single-phase energy measurement",
+      "Clear display with status indicators",
+      "Remote reading and two-way communication",
+      "Prepaid and postpaid operation",
+      "Connects to the Zenerlink app",
     ],
-    visual: { kind: "device", device: "meter-next" },
-    cta: { label: "Register interest", to: "/contact" },
-  },
-  {
-    slug: "smart-plugs",
-    name: "Zieon Smart Plugs",
-    category: "Home energy",
-    audiences: ["Homes", "Businesses"],
-    status: "Coming soon",
-    tagline: "Control individual appliances and see their footprint.",
-    description:
-      "Switch appliances on and off remotely, set schedules and monitor exactly what each device costs you.",
-    highlights: ["Remote on/off and schedules", "Per-appliance energy tracking"],
-    visual: { kind: "device", device: "plug" },
-    cta: { label: "Notify me", to: "/contact" },
-  },
-  {
-    slug: "home-batteries",
-    name: "Zieon Home Battery",
-    category: "Home energy",
-    audiences: ["Homes", "Businesses"],
+    applications: ["Homes and apartments", "Estates", "Small businesses"],
     status: "In development",
-    tagline: "Store energy when it's cheap, use it when the grid goes down.",
-    description:
-      "A battery system that charges when supply is available and keeps essential loads running through outages — integrated with your meter.",
-    highlights: ["Automatic backup during outages", "Smart charging", "Integrated with your Zieon meter"],
-    visual: { kind: "device", device: "battery" },
-    cta: { label: "Register interest", to: "/contact" },
+    image: {
+      src: "/images/concepts/smart-meter.webp",
+      small: "/images/concepts/smart-meter-960.webp",
+      alt: "Concept render of a white Zieon smart electricity meter with a dark display and green light bar",
+      concept: true,
+    },
+    art: null,
+    featured: true,
   },
   {
-    slug: "solar-kits",
-    name: "Zieon Solar Kits",
-    category: "Home energy",
-    audiences: ["Homes", "Businesses"],
-    status: "Coming soon",
-    tagline: "Plug-and-play solar that feeds your Zieon ecosystem.",
-    description:
-      "Generate your own power during the day and track solar production alongside grid consumption in a single view.",
-    highlights: ["Plug-and-play installation", "Solar and grid in one dashboard", "Pairs with Zieon Home Battery"],
-    visual: { kind: "photo", src: "/images/solar-home.jpg" },
-    cta: { label: "Notify me", to: "/contact" },
+    slug: "three-phase-smart-meter",
+    name: "Three-Phase Smart Meters",
+    short: "Metering for larger loads in commercial and industrial sites.",
+    overview:
+      "A three-phase smart meter for offices, factories and other sites with larger loads, with per-phase measurement and remote access for facility managers and energy providers.",
+    features: ["Per-phase energy measurement", "Remote reading and monitoring", "Load profile recording", "Connects to Zenerlink dashboards"],
+    applications: ["Commercial buildings", "Industrial facilities", "Large residences"],
+    status: "In development",
+    art: "three-phase",
+  },
+  {
+    slug: "smart-prepaid-meter",
+    name: "Smart Prepaid Meters",
+    short: "Pay first, power on: prepaid metering made simple.",
+    overview:
+      "A prepaid smart meter designed so that a purchase reaches the meter without typing a long token, while still supporting keypad entry where it is needed.",
+    features: [
+      "Prepaid credit management",
+      "Remote top-up from the Zenerlink app",
+      "Keypad entry as a fallback",
+      "Low-credit notifications",
+    ],
+    applications: ["Homes and rental properties", "Estates and landlords", "Electricity distribution companies"],
+    status: "In development",
+    art: "prepaid",
+  },
+  {
+    slug: "solar-mini-grid-meter",
+    name: "Solar and Mini-Grid Meters",
+    short: "Pay-as-you-go metering for solar and mini-grid power.",
+    overview:
+      "Metering built for solar installations and mini-grids, where operators sell energy on a pay-as-you-go basis and need to manage many customers remotely.",
+    features: ["Pay-as-you-go energy sales", "Remote connection and disconnection", "Usage data for each customer", "Operator management through Zenerlink"],
+    applications: ["Mini-grid operators", "Solar energy providers", "Rural and off-grid communities"],
+    status: "In development",
+    art: "solar",
+  },
+  {
+    slug: "customer-interface-unit",
+    name: "Customer Interface Units",
+    short: "A display in the home for a meter mounted outside.",
+    overview:
+      "A small indoor unit that shows the credit and consumption of a meter installed outside the home, and lets the customer enter tokens without going to the meter.",
+    features: ["Credit and consumption display", "Token entry from inside the home", "Low-credit alerts", "Wireless link to the meter"],
+    applications: ["Homes with externally mounted meters", "Split-metering installations", "Estates"],
+    status: "Planned",
+    art: "ciu",
+  },
+  {
+    slug: "iot-communication-gateway",
+    name: "IoT Communication Gateways",
+    short: "The link between meters in the field and the cloud.",
+    overview:
+      "A gateway that collects data from many meters over a low-power wireless network and passes it securely to the Zenerlink cloud, for estates, buildings and distribution areas.",
+    features: ["Collects data from many meters", "Low-power wide-area wireless", "Secure link to the Zenerlink cloud", "Remote management and updates"],
+    applications: ["Estates and apartment blocks", "Distribution areas", "Mini-grids"],
+    status: "In development",
+    art: "gateway",
   },
 ];
 
-export const productCategories: ProductCategory[] = ["Meters", "Home energy"];
-export const productAudiences: ProductAudience[] = ["Homes", "Landlords & estates", "Utilities & DisCos", "Businesses"];
-export const productStatuses: ProductStatus[] = ["Available", "In development", "Coming soon"];
+export const findProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-// Short facts shown as chips on product cards: the first specs, if any.
-export function keyFacts(p: Product, n = 3) {
-  const facts = p.specs?.length ? p.specs.map((s) => s.value) : p.highlights;
-  return facts.slice(0, n);
-}
-
-export function findProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
-}
+// Product pages from the previous site, so old links and the Zieon Energies
+// redirects still land somewhere sensible.
+export const legacyProductSlugs: Record<string, string> = {
+  "prepaid-meter": "smart-prepaid-meter",
+  "solar-prepaid-meter": "solar-mini-grid-meter",
+  "next-gen-lorawan-meter": "iot-communication-gateway",
+};

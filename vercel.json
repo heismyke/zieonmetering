@@ -1,6 +1,54 @@
 {
   "redirects": [
-    { "source": "/product", "destination": "/products", "permanent": true },
-    { "source": "/product/:slug", "destination": "/products/:slug", "permanent": true }
+    {
+      "source": "/product",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product/prepaid-meter",
+      "destination": "/products/smart-prepaid-meter",
+      "permanent": true
+    },
+    {
+      "source": "/products/prepaid-meter",
+      "destination": "/products/smart-prepaid-meter",
+      "permanent": true
+    },
+    {
+      "source": "/product/solar-prepaid-meter",
+      "destination": "/products/solar-mini-grid-meter",
+      "permanent": true
+    },
+    {
+      "source": "/products/solar-prepaid-meter",
+      "destination": "/products/solar-mini-grid-meter",
+      "permanent": true
+    },
+    {
+      "source": "/product/next-gen-lorawan-meter",
+      "destination": "/products/iot-communication-gateway",
+      "permanent": true
+    },
+    {
+      "source": "/products/next-gen-lorawan-meter",
+      "destination": "/products/iot-communication-gateway",
+      "permanent": true
+    },
+    {
+      "source": "/(product|products)/(smart-plugs|home-batteries|solar-kits)",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/support",
+      "destination": "/contact",
+      "permanent": true
+    }
   ]
 }

@@ -1,6 +1,7 @@
 // Single source of truth for page metadata. Used at runtime (router hook) and
 // at build time (vite.config.ts) to pre-render each route's <head>.
 import { products, findProduct, type Product } from "../data/products";
+import { solutions, findSolution, type Solution } from "../data/solutions";
 
 export const SITE = {
   name: "Zieon Metering",
@@ -8,7 +9,6 @@ export const SITE = {
   alternateNames: ["Zieon Metering Technologies", "Zieon Metering Technologies Ltd", "Zieon meters"],
   // Override per environment with VITE_SITE_URL (no trailing slash)
   url: "https://www.zieonmetering.com",
-  email: "hello@zieonmetering.com",
   locale: "en_NG",
   image: "/og/default.jpg",
   logo: "/brand/icon-512.png",
@@ -24,41 +24,46 @@ export interface PageMeta {
 
 const staticPages: Record<string, PageMeta> = {
   "/": {
-    title: "Smart Prepaid Electricity Meters for Nigeria",
+    title: "Intelligent Metering. Smarter Energy.",
     description:
-      "Zieon Metering Technologies makes smart prepaid electricity meters for Nigerian homes, estates, utilities and businesses. Tokens arrive automatically — payment to power in under 90 seconds.",
+      "Zieon Metering develops smart electricity meters, smart transformers and connected energy technology for homes, businesses and energy providers across Africa.",
+  },
+  "/about": {
+    title: "About Us",
+    description:
+      "Zieon Metering is an energy technology company, part of Zieon Energies, modernising how electricity is measured, monitored and managed across Africa.",
   },
   "/products": {
-    title: "Prepaid Meters & Energy Hardware",
+    title: "Smart Meters and Smart Transformers",
     description:
-      "The Zieon Prepaid Meter, Solar Prepaid Meter, LoRaWAN Meter and home energy hardware. Compare specifications and request a quote.",
+      "Smart transformers, single- and three-phase smart meters, prepaid, solar and mini-grid meters, customer interface units and IoT gateways in development at Zieon Metering.",
   },
   "/solutions": {
-    title: "Metering Solutions for Homes, Estates, Utilities & Businesses",
+    title: "Metering Solutions",
     description:
-      "Prepaid metering for homes, landlords and estates, utilities and DisCos, and businesses across Nigeria. Automatic token delivery with nothing to type.",
+      "Smart metering for estates, commercial buildings, industrial sites, distribution companies, solar and mini-grid operators and property developers.",
   },
   "/technology": {
-    title: "Our Technology — Automatic Tokens, STS and LoRaWAN",
+    title: "Technology",
     description:
-      "How Zieon meters receive tokens automatically: STS-standard tokens, a LoRaWAN delivery layer and intelligent fallback for unstable networks.",
+      "The proposed Zieon smart metering architecture: IoT devices, advanced metering infrastructure, secure communication and cloud energy management with Zenerlink.",
   },
-  "/support": {
-    title: "Support — Installation, Warranty & FAQs",
+  "/zenerlink": {
+    title: "Zenerlink: the connection between people and energy",
     description:
-      "Help with your Zieon meter: installation, the 12-month warranty, buying units and frequently asked questions.",
+      "Zenerlink connects smart electricity meters with consumers, businesses and energy providers: buy units, track usage and manage meters from one platform.",
+  },
+  "/partnerships": {
+    title: "Partner With Us",
+    description:
+      "Property developers, distribution companies, solar and mini-grid operators, manufacturers and technology partners: work with Zieon Metering.",
   },
   "/contact": {
-    title: "Request a Quote or Contact Us",
-    description:
-      "Request a quote for prepaid meters, order for your home or estate, or ask our team a question. Email hello@zieonmetering.com.",
+    title: "Contact Us",
+    description: "Send Zieon Metering an enquiry about products, solutions or partnerships.",
   },
-};
-
-const availability: Record<Product["status"], string> = {
-  Available: "https://schema.org/InStock",
-  "In development": "https://schema.org/PreOrder",
-  "Coming soon": "https://schema.org/PreOrder",
+  "/privacy": { title: "Privacy Policy", description: "How Zieon Metering handles the information you share with us." },
+  "/terms": { title: "Terms and Conditions", description: "The terms for using the Zieon Metering website." },
 };
 
 // Trim to a search-snippet length on a word boundary
@@ -68,44 +73,44 @@ function clamp(text: string, max: number) {
 }
 
 function productMeta(p: Product, siteUrl: string): PageMeta {
-  const price = p.price?.match(/[\d,]+/)?.[0]?.replace(/,/g, "");
   const url = `${siteUrl}/products/${p.slug}`;
   return {
     title: p.name,
-    description: clamp(`${p.tagline} ${p.description}`, 160),
+    description: clamp(`${p.short} ${p.overview}`, 160),
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "Product",
         name: p.name,
-        description: p.description,
-        category: p.category,
+        description: p.overview,
         brand: { "@type": "Brand", name: "Zieon" },
         manufacturer: { "@id": `${siteUrl}/#organization` },
         url,
-        image: `${siteUrl}${p.visual.kind === "photo" ? p.visual.src : SITE.image}`,
-        ...(price
-          ? {
-              offers: {
-                "@type": "Offer",
-                price,
-                priceCurrency: "NGN",
-                availability: availability[p.status],
-                url,
-              },
-            }
-          : {}),
+        ...(p.image ? { image: `${siteUrl}${p.image.src}` } : {}),
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-          { "@type": "ListItem", position: 2, name: "Products", item: `${siteUrl}/products` },
-          { "@type": "ListItem", position: 3, name: p.name, item: url },
-        ],
-      },
+      breadcrumbs(siteUrl, [["Products", "/products"], [p.name, `/products/${p.slug}`]]),
     ],
+  };
+}
+
+function solutionMeta(s: Solution, siteUrl: string): PageMeta {
+  return {
+    title: `${s.name} | Solutions`,
+    description: clamp(`${s.short} ${s.intro}`, 160),
+    jsonLd: [breadcrumbs(siteUrl, [["Solutions", "/solutions"], [s.name, `/solutions/${s.slug}`]])],
+  };
+}
+
+function breadcrumbs(siteUrl: string, trail: [string, string][]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"] as [string, string], ...trail].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${siteUrl}${path}`,
+    })),
   };
 }
 
@@ -118,23 +123,30 @@ export const notFoundMeta: PageMeta = {
 export function metaForPath(path: string, siteUrl = SITE.url): PageMeta {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
   if (staticPages[clean]) return staticPages[clean];
-  const match = clean.match(/^\/products\/([^/]+)$/);
-  const product = match ? findProduct(match[1]!) : undefined;
-  return product ? productMeta(product, siteUrl) : notFoundMeta;
+  const p = clean.match(/^\/products\/([^/]+)$/);
+  const product = p ? findProduct(p[1]!) : undefined;
+  if (product) return productMeta(product, siteUrl);
+  const so = clean.match(/^\/solutions\/([^/]+)$/);
+  const solution = so ? findSolution(so[1]!) : undefined;
+  return solution ? solutionMeta(solution, siteUrl) : notFoundMeta;
 }
 
 /** Every indexable route, for the sitemap and build-time pre-rendering. */
 export function indexablePaths(): string[] {
-  return [...Object.keys(staticPages), ...products.map((p) => `/products/${p.slug}`)];
+  return [
+    ...Object.keys(staticPages),
+    ...products.map((p) => `/products/${p.slug}`),
+    ...solutions.map((s) => `/solutions/${s.slug}`),
+  ];
 }
 
 const sitelinks = [
   { name: "Products", path: "/products" },
-  { name: "Prepaid Meter", path: "/products/prepaid-meter" },
+  { name: "Smart Transformers", path: "/products/smart-transformers" },
   { name: "Solutions", path: "/solutions" },
-  { name: "Technology", path: "/technology" },
-  { name: "Support", path: "/support" },
-  { name: "Request a quote", path: "/contact" },
+  { name: "Zenerlink", path: "/zenerlink" },
+  { name: "Partner With Us", path: "/partnerships" },
+  { name: "Contact Us", path: "/contact" },
 ];
 
 export function siteJsonLd(siteUrl = SITE.url): Record<string, unknown>[] {
@@ -148,14 +160,13 @@ export function siteJsonLd(siteUrl = SITE.url): Record<string, unknown>[] {
       legalName: SITE.legalName,
       alternateName: SITE.alternateNames,
       description:
-        "Zieon Metering Technologies makes smart prepaid electricity meters and energy hardware for Nigerian homes, estates, utilities and businesses.",
+        "Zieon Metering, a Zieon Energies company, develops smart electricity meters, smart transformers and connected energy technology for Africa.",
       url: siteUrl,
       logo: { "@type": "ImageObject", url: `${siteUrl}${SITE.logo}`, width: 512, height: 512 },
       image: `${siteUrl}${SITE.image}`,
-      email: SITE.email,
-      areaServed: { "@type": "Country", name: "Nigeria" },
-      knowsAbout: ["Prepaid electricity meters", "Smart metering", "Solar prepaid meters", "STS tokens", "LoRaWAN"],
-      contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "sales", areaServed: "NG", availableLanguage: "English" },
+      areaServed: { "@type": "Place", name: "Africa" },
+      parentOrganization: { "@type": "Organization", name: "Zieon Energies", url: "https://www.zieonenergies.com" },
+      knowsAbout: ["Smart electricity meters", "Smart transformers", "Prepaid metering", "Advanced metering infrastructure", "IoT"],
     },
     {
       "@context": "https://schema.org",

@@ -1,83 +1,44 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/vue/24/outline";
 import BrandLogo from "./BrandLogo.vue";
-import { CONTACT_EMAIL, ZENERLINK_URL, type NavLink } from "../../data/navigation";
-
-const columns: { title: string; links: NavLink[] }[] = [
-  {
-    title: "Products",
-    links: [
-      { label: "Prepaid Meter", to: "/products/prepaid-meter" },
-      { label: "Solar Prepaid Meter", to: "/products/solar-prepaid-meter" },
-      { label: "LoRaWAN Meter", to: "/products/next-gen-lorawan-meter" },
-      { label: "Home energy", to: "/products?category=Home%20energy" },
-      { label: "All products", to: "/products" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "Homes", to: "/solutions#homes" },
-      { label: "Landlords & estates", to: "/solutions#estates" },
-      { label: "Utilities & DisCos", to: "/solutions#utilities" },
-      { label: "Businesses", to: "/solutions#businesses" },
-    ],
-  },
-  {
-    title: "Support",
-    links: [
-      { label: "Help & FAQs", to: "/support" },
-      { label: "Installation & warranty", to: "/support#warranty" },
-      { label: "Request a datasheet", to: "/contact?topic=datasheet" },
-      { label: "Buy units online", to: ZENERLINK_URL, external: true },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "Technology", to: "/technology" },
-      { label: "Request a quote", to: "/contact" },
-      { label: "Careers", to: "/contact#careers" },
-      { label: "Contact us", to: "/contact" },
-    ],
-  },
-];
-
+import { footerNav } from "../../data/navigation";
+import { COMPANY } from "../../data/company";
 </script>
 
 <template>
-  <footer class="border-t border-line bg-surface text-ink-600">
-    <div class="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
-      <div class="lg:col-span-2">
-        <BrandLogo />
-        <p class="mt-5 max-w-xs text-sm leading-relaxed">
-          Smart prepaid meters and energy hardware for Nigerian homes, estates, utilities and businesses.
+  <footer class="bg-mist text-[12px] leading-[1.5] text-ink-3">
+    <div class="container pb-10 pt-14">
+      <div class="grid gap-10 border-b border-ink-line/70 pb-10 md:grid-cols-[1.4fr_repeat(3,1fr)_1fr]">
+        <div class="max-w-xs">
+          <BrandLogo />
+          <p class="mt-4">{{ COMPANY.description }}</p>
+        </div>
+        <nav v-for="(links, title) in footerNav" :key="title" :aria-label="`${title} links`">
+          <p class="mb-3 font-semibold text-ink">{{ title }}</p>
+          <ul class="space-y-2">
+            <li v-for="l in links" :key="l.to"><RouterLink :to="l.to" class="hover:text-ink hover:underline">{{ l.label }}</RouterLink></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="mb-3 font-semibold text-ink">Contact</p>
+          <ul class="space-y-2">
+            <li v-if="COMPANY.email"><a :href="`mailto:${COMPANY.email}`" class="hover:text-ink hover:underline">{{ COMPANY.email }}</a></li>
+            <li v-if="COMPANY.phone"><a :href="`tel:${COMPANY.phone.replace(/\s/g, '')}`" class="hover:text-ink hover:underline">{{ COMPANY.phone }}</a></li>
+            <li v-if="COMPANY.address">{{ COMPANY.address }}</li>
+            <li><RouterLink to="/contact" class="hover:text-ink hover:underline">Send an enquiry</RouterLink></li>
+            <li v-for="s in COMPANY.socials" :key="s.url"><a :href="s.url" target="_blank" rel="noopener" class="hover:text-ink hover:underline">{{ s.label }}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 pt-6 md:flex-row md:items-center md:justify-between">
+        <p>
+          <span class="font-semibold text-ink-2">Zieon Metering — A Zieon Energies Company.</span>
+          Product images are illustrative concept renders.
         </p>
-        <a :href="`mailto:${CONTACT_EMAIL}`" class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink-900 hover:text-brand-700">
-          <EnvelopeIcon class="h-4 w-4" /> {{ CONTACT_EMAIL }}
-        </a>
-      </div>
-
-      <div v-for="col in columns" :key="col.title">
-        <p class="mb-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-ink-900">{{ col.title }}</p>
-        <ul class="space-y-2.5 text-sm">
-          <li v-for="link in col.links" :key="link.label">
-            <a v-if="link.external" :href="link.to" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-brand-700">
-              {{ link.label }} <ArrowUpRightIcon class="h-3 w-3" />
-            </a>
-            <RouterLink v-else :to="link.to" class="hover:text-brand-700">{{ link.label }}</RouterLink>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-line">
-      <div class="container flex flex-col gap-4 py-6 text-xs text-ink-400 md:flex-row md:items-center md:justify-between">
-        <p>© Zieon Metering Technologies Ltd. All rights reserved.</p>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2">
-          <li><RouterLink to="/contact" class="hover:text-ink-900">Privacy notice</RouterLink></li>
-          <li><RouterLink to="/contact" class="hover:text-ink-900">Terms & conditions</RouterLink></li>
+        <ul class="flex gap-5">
+          <li><RouterLink to="/privacy" class="hover:text-ink hover:underline">Privacy Policy</RouterLink></li>
+          <li><RouterLink to="/terms" class="hover:text-ink hover:underline">Terms and Conditions</RouterLink></li>
+          <li><a :href="COMPANY.parentUrl" class="hover:text-ink hover:underline">Zieon Energies</a></li>
         </ul>
       </div>
     </div>

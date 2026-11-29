@@ -1,62 +1,48 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { CheckIcon, ArrowRightIcon } from "@heroicons/vue/24/outline";
 import SiteLayout from "../components/site/SiteLayout.vue";
-import PageBanner from "../components/site/PageBanner.vue";
-import CtaBanner from "../components/ui/CtaBanner.vue";
+import PageIntro from "../components/ui/PageIntro.vue";
+import ConceptImage from "../components/ui/ConceptImage.vue";
+import CtaBand from "../components/ui/CtaBand.vue";
+import Icon from "../components/ui/Icon.vue";
 import { solutions } from "../data/solutions";
-import { findProduct } from "../data/products";
-
-const productsFor = (slugs: string[]) => slugs.map(findProduct).filter((p) => p !== undefined);
 </script>
 
 <template>
   <SiteLayout>
-    <PageBanner
+    <PageIntro
       eyebrow="Solutions"
-      title="Metering for every customer"
-      intro="Homes, landlords and estates, utilities and DisCos, and businesses: the same automatic prepaid experience, sized for you."
-      image="/images/utility-pole.jpg"
-      :breadcrumbs="[{ label: 'Solutions' }]"
+      title="Metering for every place power is used."
+      lead="From a single apartment to a distribution network, the same connected hardware and software adapt to how each customer buys and manages electricity."
     />
-    <nav aria-label="Solutions" class="sticky top-16 z-30 border-b border-line bg-white/95 backdrop-blur lg:top-[72px]">
-      <ul class="container flex gap-6 overflow-x-auto py-3 text-sm font-medium text-ink-600">
-        <li v-for="s in solutions" :key="s.id"><a :href="`#${s.id}`" class="whitespace-nowrap hover:text-brand-600">{{ s.title }}</a></li>
-      </ul>
-    </nav>
-    <section
-      v-for="(s, i) in solutions"
-      :id="s.id"
-      :key="s.id"
-      :class="['section scroll-mt-32', i % 2 ? 'bg-surface' : 'bg-white']"
-    >
-      <div class="container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <img :src="s.image" alt="" loading="lazy" :class="['aspect-[4/3] w-full rounded-lg object-cover', i % 2 && 'lg:order-2']" />
-        <div>
-          <p class="eyebrow">For {{ s.title.toLowerCase() }}</p>
-          <h2 class="h-section mt-3">{{ s.short }}</h2>
-          <p class="lead mt-4">{{ s.text }}</p>
-          <ul class="mt-6 space-y-3">
-            <li v-for="pt in s.points" :key="pt" class="flex items-start gap-3 text-ink-700">
-              <CheckIcon class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" stroke-width="2.5" /> {{ pt }}
-            </li>
-          </ul>
-          <p class="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">Products for this</p>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            <li v-for="p in productsFor(s.products)" :key="p.slug">
-              <RouterLink :to="`/products/${p.slug}`" class="inline-flex items-center gap-1 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink-700 hover:border-brand-500 hover:text-brand-600">
-                {{ p.name }}
-              </RouterLink>
-            </li>
-          </ul>
-          <RouterLink to="/contact" class="btn-primary mt-8">Request a quote <ArrowRightIcon class="h-4 w-4" /></RouterLink>
-        </div>
+    <section class="container">
+      <ConceptImage
+        v-reveal
+        src="/images/concepts/connected-estate.webp"
+        small="/images/concepts/connected-estate-960.webp"
+        alt="Concept render of a connected estate with smart meters on homes, a smart transformer and an operations room"
+        :width="1920"
+        :height="1080"
+        eager
+        img-class="rounded-[32px]"
+      />
+    </section>
+    <section class="section">
+      <div class="container divide-y divide-black/[0.08] border-y border-black/[0.08]">
+        <RouterLink
+          v-for="s in solutions"
+          :key="s.slug"
+          v-reveal
+          :to="`/solutions/${s.slug}`"
+          class="group grid items-center gap-4 py-10 md:grid-cols-[64px_1fr_1.2fr_auto] md:gap-10"
+        >
+          <Icon :name="s.icon" :size="32" class="text-green-ink" />
+          <h2 class="title-2">{{ s.name }}</h2>
+          <p class="body-2 text-[17px]">{{ s.intro.split(". ")[0] }}.</p>
+          <span class="link">Learn more ›</span>
+        </RouterLink>
       </div>
     </section>
-    <CtaBanner
-      title="Have a bigger project?"
-      text="Estates, utilities and businesses: tell us how many meters you need and we'll plan it with you."
-      :primary="{ label: 'Request a quote', to: '/contact' }"
-    />
+    <CtaBand />
   </SiteLayout>
 </template>

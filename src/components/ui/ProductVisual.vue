@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import type { ProductVisual } from "../../data/products";
-import DeviceArt from "./DeviceArt.vue";
+// A product's picture: its render or photo when there is one, otherwise the
+// drawn illustration. Both sit on the same quiet grey tile.
+import type { Product } from "../../data/products";
+import ProductArt from "./ProductArt.vue";
 
-withDefaults(defineProps<{ visual: ProductVisual; size?: "card" | "hero" }>(), { size: "card" });
+withDefaults(defineProps<{ product: Product; eager?: boolean; sizes?: string; large?: boolean }>(), { sizes: "(min-width: 1024px) 50vw, 100vw" });
 </script>
 
 <template>
-  <div
-    :class="[
-      'relative flex w-full items-center justify-center overflow-hidden',
-      visual.kind === 'photo' ? 'bg-ink-100' : 'bg-grid bg-surface',
-      size === 'card' ? 'aspect-[4/3]' : 'aspect-square md:aspect-[5/4]',
-    ]"
-  >
+  <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-mist" :class="large ? 'rounded-[32px]' : 'rounded-[24px]'">
     <img
-      v-if="visual.kind === 'photo'"
-      :src="visual.src"
-      alt=""
-      loading="lazy"
-      class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      v-if="product.image"
+      :src="product.image.src"
+      :srcset="product.image.small ? `${product.image.small} 960w, ${product.image.src} 1448w` : undefined"
+      :sizes="sizes"
+      :alt="product.image.alt"
+      :loading="eager ? 'eager' : 'lazy'"
+      decoding="async"
+      width="1448"
+      height="1086"
+      class="h-full w-full object-cover mix-blend-multiply"
     />
-    <div
-      v-else
-      :class="['transition-transform duration-500 group-hover:-translate-y-1', size === 'card' ? 'h-[72%]' : 'h-[75%]']"
-    >
-      <DeviceArt :device="visual.device" />
-    </div>
+    <div v-else-if="product.art" class="h-[78%] w-[78%]"><ProductArt :kind="product.art" /></div>
+    <span
+      v-if="!product.image || product.image.concept"
+      class="absolute bottom-3 right-4 text-[11px] text-ink-4"
+    >{{ product.image ? "Concept render" : "Illustration" }}</span>
   </div>
 </template>

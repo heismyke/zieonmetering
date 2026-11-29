@@ -1,118 +1,81 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { CheckIcon, ArrowRightIcon, LifebuoyIcon, WrenchScrewdriverIcon, ShieldCheckIcon, DocumentArrowDownIcon } from "@heroicons/vue/24/outline";
-import { ChevronRightIcon } from "@heroicons/vue/20/solid";
 import SiteLayout from "../components/site/SiteLayout.vue";
 import ProductVisual from "../components/ui/ProductVisual.vue";
 import ProductCard from "../components/ui/ProductCard.vue";
 import StatusBadge from "../components/ui/StatusBadge.vue";
-import SectionHeading from "../components/ui/SectionHeading.vue";
 import NotFoundView from "./NotFoundView.vue";
 import { findProduct, products } from "../data/products";
+import { solutions } from "../data/solutions";
 
 const props = defineProps<{ slug: string }>();
-
 const product = computed(() => findProduct(props.slug));
-const related = computed(() => {
-  const p = product.value;
-  if (!p) return [];
-  return [...products.filter((o) => o.slug !== p.slug && o.category === p.category), ...products.filter((o) => o.category !== p.category)].slice(0, 3);
-});
-
-const assurances = [
-  { icon: WrenchScrewdriverIcon, title: "Professional installation", text: "Set up by our installation team" },
-  { icon: ShieldCheckIcon, title: "12-month warranty", text: "On meters, with support when you need it" },
-  { icon: LifebuoyIcon, title: "24/7 priority support", text: "We're here whenever you need us" },
-];
+const related = computed(() => products.filter((p) => p.slug !== props.slug).slice(0, 3));
+const usedIn = computed(() => solutions.filter((s) => s.products.includes(props.slug)));
 </script>
 
 <template>
   <NotFoundView v-if="!product" />
   <SiteLayout v-else>
-    <!-- Breadcrumb -->
-    <div class="border-b border-line bg-white">
-      <nav aria-label="Breadcrumb" class="container py-4">
-        <ol class="flex flex-wrap items-center gap-1 text-sm text-ink-500">
-          <li><RouterLink to="/" class="hover:text-brand-500">Home</RouterLink></li>
-          <li class="flex items-center gap-1"><ChevronRightIcon class="h-4 w-4 text-ink-300" /><RouterLink to="/products" class="hover:text-brand-500">Products</RouterLink></li>
-          <li class="flex items-center gap-1"><ChevronRightIcon class="h-4 w-4 text-ink-300" /><span class="text-ink-900" aria-current="page">{{ product.name }}</span></li>
-        </ol>
+    <section class="container pt-16 text-center md:pt-24">
+      <nav aria-label="Breadcrumb" class="text-[13px] text-ink-3">
+        <RouterLink to="/products" class="hover:text-ink">Products</RouterLink> <span aria-hidden="true">›</span> {{ product.name }}
       </nav>
-    </div>
-
-    <!-- Product hero -->
-    <section class="bg-white py-10 md:py-16">
-      <div class="container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="animate-fade-up">
-          <div class="overflow-hidden rounded-lg border border-line"><ProductVisual :visual="product.visual" size="hero" /></div>
-        </div>
-        <div class="animate-fade-up [animation-delay:120ms]">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">{{ product.category }}</span>
-            <StatusBadge :status="product.status" />
-          </div>
-          <h1 class="mt-4 text-3xl font-semibold leading-tight md:text-4xl">{{ product.name }}</h1>
-          <p class="mt-4 text-lg font-medium text-ink-700">{{ product.tagline }}</p>
-          <p class="mt-5 leading-relaxed text-ink-500">{{ product.description }}</p>
-
-          <ul class="mt-8 space-y-3">
-            <li v-for="h in product.highlights" :key="h" class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
-                <CheckIcon class="h-3.5 w-3.5" stroke-width="3" />
-              </span>
-              <span class="text-ink-700">{{ h }}</span>
-            </li>
-          </ul>
-
-          <div class="mt-8 flex flex-wrap items-center gap-6 border-t border-line pt-8">
-            <p v-if="product.price" class="text-xl font-bold">{{ product.price }}</p>
-            <RouterLink :to="{ path: '/contact', query: { product: product.slug } }" class="btn-primary">Request a quote <ArrowRightIcon class="h-4 w-4" /></RouterLink>
-            <RouterLink :to="{ path: '/contact', query: { product: product.slug, topic: 'datasheet' } }" class="btn-outline">
-              <DocumentArrowDownIcon class="h-4 w-4" /> Request datasheet
-            </RouterLink>
-          </div>
-          <p class="mt-4 text-sm text-ink-400">
-            Suitable for: <span class="font-medium text-ink-600">{{ product.audiences.join(" · ") }}</span>
-          </p>
-        </div>
+      <h1 v-reveal class="h-hero mx-auto mt-5 max-w-4xl">{{ product.name }}</h1>
+      <p v-reveal="60" class="lead mx-auto mt-5 max-w-2xl">{{ product.short }}</p>
+      <div v-reveal="100" class="mt-5"><StatusBadge :status="product.status" /></div>
+      <div v-reveal="140" class="mt-8 flex flex-wrap justify-center gap-4">
+        <RouterLink :to="{ path: '/contact', query: { product: product.slug, topic: 'info' } }" class="btn-primary">Request Information</RouterLink>
+        <RouterLink :to="{ path: '/contact', query: { product: product.slug, topic: 'quote' } }" class="btn-ghost">Request a Quotation</RouterLink>
       </div>
+      <div v-reveal="200" class="mx-auto mt-14 max-w-5xl"><ProductVisual :product="product" eager large sizes="(min-width: 1024px) 1000px, 100vw" /></div>
     </section>
 
-    <!-- Assurances -->
-    <section class="border-y border-line bg-surface">
-      <div class="container grid gap-6 py-8 sm:grid-cols-3">
-        <div v-for="a in assurances" :key="a.title" class="flex items-center gap-4">
-          <component :is="a.icon" class="h-9 w-9 shrink-0 text-brand-500" />
-          <div>
-            <p class="font-bold">{{ a.title }}</p>
-            <p class="text-sm text-ink-500">{{ a.text }}</p>
+    <section class="section">
+      <div class="container grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+        <div>
+          <h2 v-reveal class="title-2">Overview</h2>
+          <p v-reveal="60" class="lead mt-5">{{ product.overview }}</p>
+        </div>
+        <div class="space-y-12">
+          <div v-reveal>
+            <h3 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Intended features</h3>
+            <ul class="mt-4 divide-y divide-black/[0.07] border-y border-black/[0.07]">
+              <li v-for="f in product.features" :key="f" class="flex gap-3 py-3.5 text-[17px]"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green" />{{ f }}</li>
+            </ul>
+          </div>
+          <div v-reveal>
+            <h3 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Applications</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li v-for="a in product.applications" :key="a" class="rounded-full bg-mist px-4 py-2 text-[15px]">{{ a }}</li>
+            </ul>
+          </div>
+          <div v-reveal class="tile p-7">
+            <h3 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Development status</h3>
+            <p class="mt-3 text-[17px]">
+              <span class="font-semibold">{{ product.status }}.</span>
+              This product is not on sale yet. Technical specifications will be published here once official datasheets are available.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Specifications -->
-    <section v-if="product.specs" class="section bg-white">
-      <div class="container grid gap-10 lg:grid-cols-[1fr_2fr]">
-        <SectionHeading eyebrow="Specifications" title="Technical details" />
-        <dl v-reveal class="overflow-hidden rounded-lg border border-line">
-          <div v-for="(s, i) in product.specs" :key="s.label" :class="['grid gap-1 px-5 py-4 sm:grid-cols-[220px_1fr] sm:gap-6', i % 2 ? 'bg-white' : 'bg-surface']">
-            <dt class="font-semibold text-ink-900">{{ s.label }}</dt>
-            <dd class="text-ink-600">{{ s.value }}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Related -->
-    <section class="section bg-surface">
+    <section v-if="usedIn.length" class="section bg-mist">
       <div class="container">
-        <SectionHeading eyebrow="More from our range" title="Related products" />
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div v-for="(r, i) in related" :key="r.slug" v-reveal="i * 80">
-            <ProductCard :product="r" />
-          </div>
+        <h2 v-reveal class="title-2">Where it fits</h2>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <RouterLink v-for="s in usedIn" :key="s.slug" :to="`/solutions/${s.slug}`" class="rounded-full bg-white px-5 py-2.5 text-[15px] font-medium hover:text-green-ink">{{ s.name }} ›</RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 v-reveal class="title-2">More from Zieon</h2>
+        <div class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <ProductCard v-for="p in related" :key="p.slug" :product="p" />
         </div>
       </div>
     </section>

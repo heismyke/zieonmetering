@@ -1,70 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+// Zieon Metering design tokens: a pure white, Apple-quiet palette with one
+// accent, Energy Green, taken from the product renders' status light.
 export default {
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: "1rem", sm: "1.5rem", lg: "2rem" },
-      screens: { "2xl": "1320px" },
+      padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2.5rem" },
+      screens: { "2xl": "1240px" },
     },
     extend: {
       fontFamily: {
-        sans: ['"Manrope"', "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-        display: ['"Space Grotesk"', '"Manrope"', "system-ui", "sans-serif"],
+        sans: ['"Inter"', "-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', '"Segoe UI"', "Roboto", "sans-serif"],
+        display: ['"Inter"', "-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', '"Segoe UI"', "sans-serif"],
       },
       colors: {
-        // Signal teal: Zieon Metering's accent (600 on white is 5.4:1)
-        brand: {
-          50: "#ecfdf9",
-          100: "#cdf8ee",
-          200: "#9cefdc",
-          300: "#5fdcc5",
-          400: "#27c0a9",
-          500: "#0ea38f",
-          600: "#0b8273",
-          700: "#0c685d",
-          800: "#0f534b",
-          900: "#10443f",
-        },
-        // Amber for "coming soon"
-        gold: {
-          400: "#f5b544",
-          500: "#d9921a",
-          600: "#b07414",
-        },
-        // Graphite neutrals
         ink: {
-          50: "#f4f5f6",
-          100: "#e7e9ec",
-          200: "#cfd3d8",
-          300: "#a8afb7",
-          400: "#7b838d",
-          500: "#58606b",
-          600: "#3e4550",
-          700: "#2a3039",
-          800: "#1b2027",
-          900: "#111419",
+          DEFAULT: "#1D1D1F", // text
+          2: "#424245",
+          3: "#6E6E73", // secondary text (4.6:1 on white)
+          4: "#86868B",
+          line: "#D2D2D7",
         },
-        surface: "#f5f6f7",
-        line: "#e2e5e8",
+        mist: "#F5F5F7", // the one alternate surface
+        navy: "#0B1524",
+        green: {
+          DEFAULT: "#00B876", // Energy Green: glows, dots, fills
+          ink: "#00805A", // green text and links on white (5.0:1)
+          soft: "#E6F8F1",
+        },
       },
-      boxShadow: {
-        card: "0 1px 2px rgba(17,20,25,0.06)",
-        "card-hover": "0 10px 30px rgba(17,20,25,0.10)",
-      },
+      letterSpacing: { tightest: "-0.035em", tighter: "-0.025em" },
       keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "ken-burns": {
-          "0%": { transform: "scale(1)" },
-          "100%": { transform: "scale(1.08)" },
-        },
+        "flow": { to: { strokeDashoffset: "-24" } },
+        "pulse-dot": { "0%,100%": { opacity: "0.35" }, "50%": { opacity: "1" } },
       },
       animation: {
-        "fade-up": "fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "ken-burns": "ken-burns 9s ease-out both",
+        flow: "flow 1.6s linear infinite",
+        "pulse-dot": "pulse-dot 2.4s ease-in-out infinite",
       },
     },
   },
