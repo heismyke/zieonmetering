@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import SiteLayout from "../components/site/SiteLayout.vue";
+import PageHero from "../components/ui/PageHero.vue";
 import { COMPANY } from "../data/company";
 
 const props = defineProps<{ page: "privacy" | "terms" }>();
@@ -34,10 +35,9 @@ const doc = computed(() => docs[props.page]);
 
 <template>
   <SiteLayout>
-    <article class="container max-w-3xl pb-28 pt-20 md:pt-28">
-      <h1 class="title-1">{{ doc.title }}</h1>
-      <p class="mt-3 text-[13px] text-ink-3">Last updated {{ UPDATED }}</p>
-      <section v-for="[h, t] in doc.sections" :key="h" class="mt-10">
+    <PageHero :title="doc.title" :lead="`Last updated ${UPDATED}`" :crumbs="[{ label: doc.title }]" />
+    <article class="container max-w-3xl py-16 md:py-20">
+      <section v-for="[h, t] in doc.sections" :key="h" class="mb-10">
         <h2 class="title-3">{{ h }}</h2>
         <p class="mt-3 text-ink-2">{{ t }}</p>
       </section>

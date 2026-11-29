@@ -7,13 +7,15 @@ withDefaults(defineProps<{ title?: string; text?: string }>(), {
 </script>
 
 <template>
-  <section class="section border-t border-black/[0.06] text-center">
-    <div class="container">
-      <h2 v-reveal class="title-1 mx-auto max-w-3xl">{{ title }}</h2>
-      <p v-reveal="80" class="lead mx-auto mt-5 max-w-xl">{{ text }}</p>
-      <div v-reveal="140" class="mt-9 flex flex-wrap justify-center gap-4">
+  <section class="bg-navy-2 text-white">
+    <div class="container flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+      <div class="max-w-2xl">
+        <h2 class="title-1 !text-white">{{ title }}</h2>
+        <p class="mt-4 text-[18px] text-white/70">{{ text }}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
         <RouterLink to="/partnerships" class="btn-primary">Partner With Us</RouterLink>
-        <RouterLink to="/contact" class="btn-ghost">Contact us</RouterLink>
+        <RouterLink to="/contact" class="btn-outline-light">Contact Us</RouterLink>
       </div>
     </div>
   </section>

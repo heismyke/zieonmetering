@@ -1,11 +1,13 @@
 // The product catalogue. Everything here is in development: no product is on
 // sale yet and no specification is published until official datasheets exist.
 // To use a real photograph, put it in public/images/products/ and point
-// `image.src` at it with `concept: false`.
+// `image.src` at it with `concept: false`. Without an image, the product shows
+// its icon on a "product image to follow" tile.
 
 export type ProductStatus = "In development" | "Planned";
 
-export type ProductArtKind = "three-phase" | "prepaid" | "solar" | "ciu" | "gateway";
+// Shown on a technical tile while a product has no image (names from components/ui/Icon.vue)
+export type ProductIcon = "Zap" | "Gauge" | "Activity" | "CreditCard" | "Sun" | "Tablet" | "Router";
 
 export interface ProductImage {
   src: string; // full-size WebP in /public
@@ -23,7 +25,7 @@ export interface Product {
   applications: string[];
   status: ProductStatus;
   image?: ProductImage;
-  art: ProductArtKind | null; // drawn illustration when there is no image
+  icon: ProductIcon;
   featured?: boolean;
 }
 
@@ -49,7 +51,7 @@ export const products: Product[] = [
       alt: "Concept render of a Zieon smart distribution transformer with a monitoring unit and green status light",
       concept: true,
     },
-    art: null,
+    icon: "Zap",
     featured: true,
   },
   {
@@ -73,7 +75,7 @@ export const products: Product[] = [
       alt: "Concept render of a white Zieon smart electricity meter with a dark display and green light bar",
       concept: true,
     },
-    art: null,
+    icon: "Gauge",
     featured: true,
   },
   {
@@ -85,7 +87,7 @@ export const products: Product[] = [
     features: ["Per-phase energy measurement", "Remote reading and monitoring", "Load profile recording", "Connects to Zenerlink dashboards"],
     applications: ["Commercial buildings", "Industrial facilities", "Large residences"],
     status: "In development",
-    art: "three-phase",
+    icon: "Activity",
   },
   {
     slug: "smart-prepaid-meter",
@@ -101,7 +103,7 @@ export const products: Product[] = [
     ],
     applications: ["Homes and rental properties", "Estates and landlords", "Electricity distribution companies"],
     status: "In development",
-    art: "prepaid",
+    icon: "CreditCard",
   },
   {
     slug: "solar-mini-grid-meter",
@@ -112,7 +114,7 @@ export const products: Product[] = [
     features: ["Pay-as-you-go energy sales", "Remote connection and disconnection", "Usage data for each customer", "Operator management through Zenerlink"],
     applications: ["Mini-grid operators", "Solar energy providers", "Rural and off-grid communities"],
     status: "In development",
-    art: "solar",
+    icon: "Sun",
   },
   {
     slug: "customer-interface-unit",
@@ -123,7 +125,7 @@ export const products: Product[] = [
     features: ["Credit and consumption display", "Token entry from inside the home", "Low-credit alerts", "Wireless link to the meter"],
     applications: ["Homes with externally mounted meters", "Split-metering installations", "Estates"],
     status: "Planned",
-    art: "ciu",
+    icon: "Tablet",
   },
   {
     slug: "iot-communication-gateway",
@@ -134,7 +136,7 @@ export const products: Product[] = [
     features: ["Collects data from many meters", "Low-power wide-area wireless", "Secure link to the Zenerlink cloud", "Remote management and updates"],
     applications: ["Estates and apartment blocks", "Distribution areas", "Mini-grids"],
     status: "In development",
-    art: "gateway",
+    icon: "Router",
   },
 ];
 

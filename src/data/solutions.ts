@@ -12,11 +12,13 @@ export interface Solution {
   challenges: string[];
   approach: string[];
   products: string[]; // product slugs
+  image: string; // concept render shown with the solution
 }
 
 export const solutions: Solution[] = [
   {
     slug: "residential",
+    image: "/images/concepts/connected-estate",
     name: "Residential and estates",
     icon: "House",
     short: "Fair, visible electricity use for every home.",
@@ -28,6 +30,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "commercial",
+    image: "/images/concepts/meter-and-transformer",
     name: "Commercial buildings",
     icon: "Building2",
     short: "Metering for offices, malls and mixed-use buildings.",
@@ -39,6 +42,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "industrial",
+    image: "/images/concepts/smart-transformer",
     name: "Industrial facilities",
     icon: "Factory",
     short: "Visibility over large loads and site transformers.",
@@ -50,6 +54,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "utilities",
+    image: "/images/concepts/meter-and-transformer",
     name: "Electricity distribution companies",
     icon: "Landmark",
     short: "Smarter networks for distribution companies.",
@@ -61,6 +66,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "renewable",
+    image: "/images/concepts/connected-estate",
     name: "Solar and mini-grid operators",
     icon: "Sun",
     short: "Pay-as-you-go energy, managed remotely.",
@@ -72,6 +78,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "property-developers",
+    image: "/images/concepts/connected-estate",
     name: "Property developers",
     icon: "HardHat",
     short: "Metering designed into new developments.",

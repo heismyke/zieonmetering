@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
+import { ArrowRight } from "lucide-vue-next";
 import type { Product } from "../../data/products";
 import ProductVisual from "./ProductVisual.vue";
 import StatusBadge from "./StatusBadge.vue";
@@ -8,20 +9,14 @@ defineProps<{ product: Product }>();
 </script>
 
 <template>
-  <article class="group flex flex-col">
-    <RouterLink :to="`/products/${product.slug}`" class="block overflow-hidden rounded-[24px]" :aria-label="product.name">
-      <div class="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-        <ProductVisual :product="product" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-      </div>
-    </RouterLink>
-    <div class="mt-5 flex flex-1 flex-col">
-      <StatusBadge :status="product.status" />
-      <h3 class="title-3 mt-2">{{ product.name }}</h3>
-      <p class="body-2 mt-1.5">{{ product.short }}</p>
-      <p class="mt-2 text-[13px] text-ink-4">For {{ product.applications.slice(0, 2).join(" and ").toLowerCase() }}</p>
-      <div class="mt-4 flex gap-5">
-        <RouterLink :to="`/products/${product.slug}`" class="link text-[15px]">Learn more ›</RouterLink>
-      </div>
+  <RouterLink :to="`/products/${product.slug}`" class="group flex flex-col border border-ink-line bg-white transition-shadow hover:shadow-[0_16px_40px_rgba(11,21,36,0.10)]">
+    <ProductVisual :product="product" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+    <div class="flex flex-1 flex-col border-t border-ink-line p-6">
+      <StatusBadge :status="product.status" class="self-start" />
+      <h3 class="title-3 mt-4 group-hover:text-green-ink">{{ product.name }}</h3>
+      <p class="small mt-2 flex-1">{{ product.short }}</p>
+      <p class="mt-4 text-[13px] text-ink-4">{{ product.applications.slice(0, 3).join(" · ") }}</p>
+      <span class="link mt-5">Learn more <ArrowRight :size="16" class="transition-transform group-hover:translate-x-0.5" /></span>
     </div>
-  </article>
+  </RouterLink>
 </template>

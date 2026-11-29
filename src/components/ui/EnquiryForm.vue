@@ -120,7 +120,7 @@ async function copy() {
     <div v-if="state === 'sent'" class="flex flex-col items-start py-10" role="status">
       <CircleCheck :size="40" :stroke-width="1.5" class="text-green" />
       <p class="title-3 mt-5">Thank you, {{ f.name.split(" ")[0] }}.</p>
-      <p class="body-2 mt-2 max-w-md">Your message reached our team. We'll reply to {{ f.email }}.</p>
+      <p class="small mt-2 max-w-md">Your message reached our team. We'll reply to {{ f.email }}.</p>
     </div>
 
     <form v-else novalidate class="grid gap-5 sm:grid-cols-2" @submit.prevent="submit">
@@ -174,18 +174,18 @@ async function copy() {
         <input :id="`${kind}-website`" v-model="f.website" tabindex="-1" autocomplete="off" />
       </div>
 
-      <div v-if="state === 'error'" class="sm:col-span-2 rounded-2xl bg-mist p-5" role="alert">
+      <div v-if="state === 'error'" class="sm:col-span-2 border-l-[3px] border-[#B25000] bg-mist p-5" role="alert">
         <p class="flex items-start gap-2 text-[15px] text-ink">
           <TriangleAlert :size="18" class="mt-0.5 shrink-0 text-[#B25000]" />{{ errorText }}
         </p>
         <div v-if="notConfigured" class="mt-3 flex flex-wrap gap-3">
-          <a v-if="mailto" :href="mailto" class="btn-primary btn-sm">Send it by email instead</a>
-          <button type="button" class="btn-ghost btn-sm" @click="copy">{{ copied ? "Copied" : "Copy your message" }}</button>
+          <a v-if="mailto" :href="mailto" class="btn-navy btn-sm">Send it by email instead</a>
+          <button type="button" class="btn-outline btn-sm" @click="copy">{{ copied ? "Copied" : "Copy your message" }}</button>
         </div>
       </div>
 
       <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
-        <button type="submit" class="btn-primary min-w-[160px]" :disabled="state === 'sending'">
+        <button type="submit" class="btn-navy min-w-[180px]" :disabled="state === 'sending'">
           <LoaderCircle v-if="state === 'sending'" :size="16" class="animate-spin" />
           {{ state === "sending" ? "Sending…" : isPartner ? "Send partnership enquiry" : "Send enquiry" }}
         </button>
