@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// ZENERL⚡NK: the bolt mark stands in for the I, as on zenerlink.com.
+// ZENERL⚡NK: the bolt mark stands in for the I, as on zenerlink.ng.
 withDefaults(defineProps<{ size?: number }>(), { size: 20 });
 </script>
 

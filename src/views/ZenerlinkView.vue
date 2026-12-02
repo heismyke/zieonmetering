@@ -95,7 +95,7 @@ const groups: { icon: IconName; title: string; items: string[] }[] = [
             <p class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink"><span class="h-2 w-2 rounded-full bg-white" />Available now</p>
             <h3 class="title-3 mt-4">Electricity purchases for Nigerian prepaid meters</h3>
             <p class="small mt-2">Every DisCo, paid from the Zenerlink wallet or by bank transfer, with the token in about 25 seconds.</p>
-            <a :href="ZENERLINK_URL" target="_blank" rel="noopener" class="link mt-6">Go to zenerlink.com <ArrowRight :size="16" /></a>
+            <a :href="ZENERLINK_URL" target="_blank" rel="noopener" class="link mt-6">Go to zenerlink.ng <ArrowRight :size="16" /></a>
           </div>
           <div class="bg-white p-8">
             <p class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-3"><span class="h-2 w-2 rounded-full bg-ink-4" />In development</p>

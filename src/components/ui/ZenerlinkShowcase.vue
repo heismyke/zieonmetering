@@ -9,7 +9,7 @@ defineProps<{ eager?: boolean }>();
     <div class="overflow-hidden rounded-lg border border-white/10 bg-zener-black shadow-[0_40px_80px_rgba(0,0,0,0.5)]">
       <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
         <span class="h-2.5 w-2.5 rounded-full bg-white/20" /><span class="h-2.5 w-2.5 rounded-full bg-white/20" /><span class="h-2.5 w-2.5 rounded-full bg-white/20" />
-        <span class="mx-auto rounded bg-white/5 px-10 py-0.5 text-[11px] text-white/50">zenerlink.com</span>
+        <span class="mx-auto rounded bg-white/5 px-10 py-0.5 text-[11px] text-white/50">zenerlink.ng</span>
       </div>
       <img
         src="/images/zenerlink/zenerlink-web.webp"

@@ -33,7 +33,7 @@ const hasDetails = !!(COMPANY.email || COMPANY.phone || COMPANY.address);
         </div>
         <div>
           <h2 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Buying electricity?</h2>
-          <p class="mt-3 text-ink-3">For help with a Zenerlink purchase, use Help & contact in the Zenerlink app or at zenerlink.com.</p>
+          <p class="mt-3 text-ink-3">For help with a Zenerlink purchase, use Help & contact in the Zenerlink app or at zenerlink.ng.</p>
         </div>
         <div>
           <h2 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-3">Partnerships</h2>

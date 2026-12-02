@@ -18,4 +18,4 @@ export const COMPANY = {
   socials: [] as { label: string; url: string }[],
 };
 
-export const ZENERLINK_URL = "https://www.zenerlink.com";
+export const ZENERLINK_URL = "https://www.zenerlink.ng";
